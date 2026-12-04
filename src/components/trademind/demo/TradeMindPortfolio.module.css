@@ -1,0 +1,33 @@
+.label { margin-top: calc(16 * var(--unit)); color: var(--app-accent-text); font-size: max(10px, calc(13 * var(--unit))); }
+.value { font-size: max(15px, calc(20 * var(--unit))); font-weight: var(--font-weight-bold); }
+.summary { margin-top: calc(14 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); }
+.summary strong { color: var(--color-background); }
+.positions { display: grid; gap: calc(15 * var(--unit)); margin-top: calc(18 * var(--unit)); list-style: none; }
+.position { display: flex; align-items: center; gap: calc(8 * var(--unit)); font-size: max(10px, calc(14 * var(--unit))); }
+.position small, .asset small { display: block; color: var(--app-secondary); font-size: max(9px, calc(12 * var(--unit))); }
+.accent { color: var(--app-accent-text); }
+.positionArrow { flex: none; width: calc(8 * var(--unit)); height: auto; margin-left: auto; opacity: .65; }
+.asset { display: flex; align-items: center; gap: calc(10 * var(--unit)); margin-top: calc(16 * var(--unit)); font-size: max(10px, calc(16 * var(--unit))); }
+.assetValue { margin-left: auto; text-align: right; white-space: nowrap; }
+.tag { width: fit-content; margin-top: calc(12 * var(--unit)); padding: 4px 8px; border-radius: 10px; background: #1e232b; color: var(--app-accent-text); font-size: max(9px, calc(12 * var(--unit))); }
+.copy { margin-top: calc(14 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.35; }
+.copy strong { color: inherit; }
+.copy .replayDate { color: var(--color-background); }
+.replayChart { padding-top: calc(12 * var(--unit)); }
+.comparison { display: flex; gap: 20px; margin-top: calc(18 * var(--unit)); padding: calc(16 * var(--unit)); border-radius: 10px; background: #1e232b; color: var(--app-accent-text); font-size: max(9px, calc(12 * var(--unit))); }
+.comparison p { flex: 1; }
+.comparison strong { display: block; margin-top: 8px; color: white; font-size: max(15px, calc(22 * var(--unit))); }
+.insightsHeading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.insightsHeading button { display: inline-flex; align-items: center; gap: calc(8 * var(--unit)); padding: 0; border: 0; background: transparent; color: var(--app-brand); font: inherit; font-size: max(9px, calc(14 * var(--unit))); white-space: nowrap; cursor: pointer; }
+.insightsHeading button:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 3px; }
+.insightsHeading svg { flex: none; width: calc(16 * var(--unit)); height: calc(16 * var(--unit)); }
+.difference { display: flex; align-items: center; gap: calc(12 * var(--unit)); margin-top: calc(14 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.2; }
+.difference strong { color: var(--color-background); }
+.performanceIcon { display: grid; flex: none; place-items: center; width: calc(35 * var(--unit)); aspect-ratio: 1; border-radius: calc(4 * var(--unit)); background: #1e232b; }
+.performanceIcon img { width: calc(22.5 * var(--unit)); height: auto; }
+.concentration { display: flex; align-items: center; gap: calc(12 * var(--unit)); margin-top: calc(14 * var(--unit)); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.25; }
+.concentration > div { min-width: 0; }
+.concentration > div p + p { margin-top: calc(8 * var(--unit)); color: var(--app-secondary); }
+.layersIcon { position: relative; display: grid; flex: none; place-items: center; width: calc(64 * var(--unit)); aspect-ratio: 1; }
+.layersIcon img:first-child { position: absolute; width: 150%; max-width: none; height: auto; }
+.layersIcon img:last-child { width: 59.375%; height: auto; }

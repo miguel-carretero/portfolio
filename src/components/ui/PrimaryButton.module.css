@@ -19,3 +19,12 @@
   outline: 2px solid var(--color-text-primary);
   outline-offset: 4px;
 }
+
+button.button {
+  border: 0;
+  font-family: inherit;
+}
+
+button.button:enabled {
+  cursor: pointer;
+}

@@ -42,6 +42,13 @@ body {
   overflow-x: clip;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-motion] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 body {
   min-height: 100%;
   color: var(--color-text-primary);

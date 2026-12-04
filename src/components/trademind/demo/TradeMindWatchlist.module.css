@@ -1,0 +1,16 @@
+.focusMeta { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--unit)); margin-top: calc(25 * var(--unit)); color: var(--app-brand-light); font-size: max(9px, calc(14 * var(--unit))); }
+.focusMeta strong { color: var(--color-background); }
+.tag { display: inline-flex; align-items: center; gap: calc(5 * var(--unit)); padding: calc(3 * var(--unit)) calc(13 * var(--unit)) calc(3 * var(--unit)) calc(8 * var(--unit)); border-radius: 13px; background: #1e232b; color: var(--color-background); font-size: max(8px, calc(12 * var(--unit))); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.tag img { width: calc(18 * var(--unit)); height: auto; }
+.focusPosition { display: flex; align-items: center; gap: calc(11 * var(--unit)); margin-top: calc(30 * var(--unit)); font-size: max(12px, calc(22 * var(--unit))); line-height: 1.15; }
+.focusLogo { width: calc(45 * var(--unit)); }
+.focusPosition small { display: block; color: var(--app-secondary); font-size: max(9px, calc(14 * var(--unit))); }
+.focusValue { margin-left: auto; font-size: max(10px, calc(16 * var(--unit))); text-align: right; white-space: nowrap; }
+.focusValue strong { display: block; margin-top: calc(7 * var(--unit)); color: #358453; }
+.focusInsight { display: flex; align-items: center; gap: calc(16 * var(--unit)); margin-top: calc(30 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.25; }
+.focusInsight div { display: grid; flex: none; align-content: center; justify-items: center; width: calc(77 * var(--unit)); aspect-ratio: 1; border: 1px solid var(--app-border); border-radius: 4px; background: linear-gradient(rgb(53 132 83 / 10%), rgb(53 132 83 / 2%)); }
+.focusInsight div strong { color: #358453; font-size: max(18px, calc(32 * var(--unit))); font-weight: var(--font-weight-semibold); line-height: 1; }
+.focusInsight div span { margin-top: calc(4 * var(--unit)); font-size: max(8px, calc(11 * var(--unit))); }
+.negative { color: #c86b6b; }
+.accent { color: var(--app-brand); }
+.empty { margin-top: calc(20 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.4; }

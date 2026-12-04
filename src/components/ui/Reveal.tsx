@@ -1,7 +1,8 @@
 "use client";
 
 import type { AriaRole, ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionPreference } from "./useReducedMotionPreference";
 
 type RevealProps = {
   children: ReactNode;
@@ -22,12 +23,13 @@ export default function Reveal({
   role,
   "aria-label": ariaLabel,
 }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionPreference();
   const isVisual = variant === "visual";
 
   return (
     <motion.div
       className={className}
+      data-reveal-motion=""
       role={role}
       aria-label={ariaLabel}
       initial={shouldReduceMotion ? false : { opacity: 0, y: isVisual ? 20 : 16, scale: isVisual ? 0.985 : 1 }}

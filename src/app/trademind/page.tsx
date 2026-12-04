@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TradeMindDemo from "@/components/trademind/demo/TradeMindDemo";
 import TradeMindDesignSystem from "@/components/trademind/TradeMindDesignSystem";
 import TradeMindHero from "@/components/trademind/TradeMindHero";
 import TradeMindExperience from "@/components/trademind/TradeMindExperience";
@@ -43,6 +44,7 @@ export default function TradeMindPage() {
       <TradeMindImpact />
       <TradeMindSolution />
       <TradeMindExperience />
+      <TradeMindDemo />
       <TradeMindDesignSystem />
       <TradeMindEvolution />
       <TradeMindLearnings />

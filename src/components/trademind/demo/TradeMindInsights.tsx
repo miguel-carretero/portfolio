@@ -3,10 +3,10 @@ import { useContext } from "react";
 import TradeMindPriceChart from "./TradeMindPriceChart";
 import { TradeMindViewContext } from "./TradeMindViewContext";
 import { behaviorScore, behaviorScoreSeries } from "./tradeMindBehaviorScoreData";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 import insight from "./TradeMindInsights.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const patterns = [
   { icon: "chart-rise", title: "Long-Term Conviction", description: "You rarely reduce positions during market volatility." },
   { icon: "audio-wave", title: "Low Emotional Trading", description: "Your trading activity remains stable during market drawdowns." },

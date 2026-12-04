@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Ref } from "react";
 import styles from "./TradeMindNotifications.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const messages = [
   {
     icon: "goal",

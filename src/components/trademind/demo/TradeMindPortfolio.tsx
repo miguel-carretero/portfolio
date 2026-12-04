@@ -6,10 +6,10 @@ import { TradeMindViewContext } from "./TradeMindViewContext";
 import { formatEuro, nvidiaValueCents, portfolioValue } from "./tradeMindPortfolioData";
 import TradeMindPriceChart from "./TradeMindPriceChart";
 import { nvidiaPrices, nvidiaReplaySeries, nvidiaReplayStartPrice, nvidiaSalePrice } from "./tradeMindPositionChartData";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 import portfolio from "./TradeMindPortfolio.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const positions = [
   { name: "Apple Inc.", logo: "apple", status: "Position maintained", detail: "Held through two market pullbacks." },
   { name: "NVIDIA Corp.", logo: "nvidia", status: "Partial sale", detail: "Sold 1 of 3 shares after a decline." },

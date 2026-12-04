@@ -2,7 +2,7 @@ import { useContext } from "react";
 import type { MouseEvent } from "react";
 import { TradeMindViewContext, type PositionSymbol } from "./TradeMindViewContext";
 import { scrollAnchor } from "./tradeMindScrollAnchor";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 
 export default function TradeMindPositionEntry({ symbol, name, entry }: { symbol: PositionSymbol; name: string; entry: string }) {
   const { openPosition } = useContext(TradeMindViewContext);

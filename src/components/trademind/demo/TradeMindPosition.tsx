@@ -5,10 +5,10 @@ import { appleChartSeries, appleDailyChange } from "./tradeMindAppleChartData";
 import { microsoftPrices, nvidiaPrices, teslaPrices } from "./tradeMindPositionChartData";
 import { TradeMindViewContext, type PositionSymbol } from "./TradeMindViewContext";
 import { appleValueCents, appleWeight, formatEuro, microsoftValueCents, microsoftWeight, nvidiaValueCents, nvidiaWeight } from "./tradeMindPortfolioData";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 import position from "./TradeMindPosition.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const formatDollarPrice = (value: number) => `$${value.toFixed(2)}`;
 const formatEuroPrice = (value: number) => formatEuro(Math.round(value * 100));
 

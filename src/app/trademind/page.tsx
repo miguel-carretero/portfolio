@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TradeMindDemo from "@/components/trademind/TradeMindDemo";
+import TradeMindDemo from "@/components/trademind/demo/TradeMindDemo";
 import TradeMindDesignSystem from "@/components/trademind/TradeMindDesignSystem";
 import TradeMindHero from "@/components/trademind/TradeMindHero";
 import TradeMindExperience from "@/components/trademind/TradeMindExperience";

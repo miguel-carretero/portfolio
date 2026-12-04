@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import type { MouseEvent, RefObject } from "react";
 import type { PositionSymbol, TradeMindView } from "./TradeMindViewContext";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 
 const ease = "cubic-bezier(.27,.58,.32,1)";
 const scrollerSelector = "[data-dashboard-scroll]";

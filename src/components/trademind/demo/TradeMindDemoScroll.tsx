@@ -1,12 +1,12 @@
 import { useContext, useRef } from "react";
 import type { PointerEvent, ReactNode } from "react";
 import { TradeMindViewContext } from "./TradeMindViewContext";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 
 const dragThreshold = 7;
 const protectedTargets = "a, button, input, textarea, select, label, summary, figure, img, [contenteditable], [tabindex], [data-no-scroll-drag], [role='button'], [role='link'], [role='slider']";
 
-export default function TradeMindDashboardScroll({ children, inert = false }: { children: ReactNode; inert?: boolean }) {
+export default function TradeMindDemoScroll({ children, inert = false }: { children: ReactNode; inert?: boolean }) {
   const { view, position } = useContext(TradeMindViewContext);
   const drag = useRef<{ pointer: number; x: number; y: number; scrollTop: number; active: boolean } | null>(null);
   const suppressClick = useRef(false);

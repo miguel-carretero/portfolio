@@ -2,9 +2,9 @@ import Image from "next/image";
 import { useContext, useLayoutEffect, useRef } from "react";
 import { useReducedMotionPreference } from "@/components/ui/useReducedMotionPreference";
 import { TradeMindViewContext } from "./TradeMindViewContext";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const destinations = [
   { label: "Dashboard", inactive: "home-inactive.png", active: "home.png" },
   { label: "Portfolio", inactive: "portfolio.png", active: "portfolio-active.png" },
@@ -16,7 +16,7 @@ const destinations = [
 const duration = 380;
 const tabWidth = 100 / destinations.length;
 
-export default function TradeMindDashboardNavigation({ inert }: { inert: boolean }) {
+export default function TradeMindDemoNavigation({ inert }: { inert: boolean }) {
   const { view, setView } = useContext(TradeMindViewContext);
   const reducedMotion = useReducedMotionPreference();
   const marker = useRef<HTMLSpanElement>(null);

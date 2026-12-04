@@ -4,11 +4,11 @@ import TradeMindPositionLogo from "./TradeMindPositionLogo";
 import TradeMindPositionEntry from "./TradeMindPositionEntry";
 import { apple, nvidia, microsoft, tesla } from "./TradeMindPosition";
 import { TradeMindViewContext } from "./TradeMindViewContext";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 import portfolio from "./TradeMindPortfolio.module.css";
 import watchlist from "./TradeMindWatchlist.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const items = [
   { name: nvidia.name, symbol: nvidia.symbol, logo: nvidia.logo, value: nvidia.valueEur, change: nvidia.dailyChange, bar: nvidia.bar },
   { name: microsoft.name, symbol: microsoft.symbol, logo: microsoft.logo, value: microsoft.valueEur, change: microsoft.dailyChange, bar: microsoft.bar },

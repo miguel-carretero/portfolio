@@ -2,10 +2,10 @@ import Image from "next/image";
 import { useContext } from "react";
 import type { CSSProperties } from "react";
 import { TradeMindViewContext } from "./TradeMindViewContext";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 import profile from "./TradeMindProfile.module.css";
 
-const assets = "/images/trademind/dashboard";
+const assets = "/images/trademind/demo";
 const traits = [
   { label: "Patient", icon: "hourglass", description: "Apple was held through two market pullbacks." },
   { label: "Consistent", icon: "goal", description: "The Microsoft position remained unchanged for six months." },

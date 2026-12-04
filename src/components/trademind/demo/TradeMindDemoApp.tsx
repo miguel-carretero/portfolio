@@ -2,8 +2,8 @@ import Image from "next/image";
 import { useContext, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
 import { useReducedMotionPreference } from "@/components/ui/useReducedMotionPreference";
-import TradeMindDashboardScroll from "./TradeMindDashboardScroll";
-import TradeMindDashboardNavigation from "./TradeMindDashboardNavigation";
+import TradeMindDemoScroll from "./TradeMindDemoScroll";
+import TradeMindDemoNavigation from "./TradeMindDemoNavigation";
 import { TradeMindViewContext } from "./TradeMindViewContext";
 import TradeMindPortfolio from "./TradeMindPortfolio";
 import TradeMindInsights from "./TradeMindInsights";
@@ -17,9 +17,9 @@ import { formatEuro, portfolioMonthGainCents, portfolioMonthGainPercent, portfol
 import { applyScrollAnchor } from "./tradeMindScrollAnchor";
 import { NotificationBell, NotificationPanel } from "./TradeMindNotifications";
 import { useTradeMindScreenTransition } from "./useTradeMindScreenTransition";
-import styles from "./TradeMindDashboard.module.css";
+import styles from "./TradeMindDemoApp.module.css";
 
-const assetPath = "/images/trademind/dashboard";
+const assetPath = "/images/trademind/demo";
 
 const indicators = [
   { label: "Avg. Holding Time", icon: "holding-time", value: "2d 14h", status: "Good" },
@@ -222,7 +222,7 @@ function AiInsight() {
   );
 }
 
-export default function TradeMindDashboard({ dashboardReady }: { dashboardReady: boolean }) {
+export default function TradeMindDemoApp({ dashboardReady }: { dashboardReady: boolean }) {
   const { view, position, positionReturn, menuOpen, setMenuOpen, notificationsOpen, notificationsUnread, setNotificationsOpen } = useContext(TradeMindViewContext);
   const app = useRef<HTMLDivElement>(null);
   const focusInsightsOnArrival = useRef(false);
@@ -303,14 +303,14 @@ export default function TradeMindDashboard({ dashboardReady }: { dashboardReady:
         <NotificationBell ref={bellButton} panelId={notificationsId} open={notificationsOpen} unread={notificationsUnread} hidden={menuOpen} onToggle={() => toggleNotifications(!notificationsOpen)} />
       </DashboardHeader>}
       <NotificationPanel id={notificationsId} open={notificationsOpen && !menuOpen} onClose={() => toggleNotifications(false)} />
-      <TradeMindDashboardScroll inert={menuOpen}>
+      <TradeMindDemoScroll inert={menuOpen}>
         {position === "TSLA" ? <TradeMindTesla /> : position ? <TradeMindPosition details={{ AAPL: apple, NVDA: nvidia, MSFT: microsoft }[position]} /> : view === "Dashboard" ? <>
         <BehaviourScore dashboardReady={dashboardReady} />
         <PortfolioOverview />
         <AiInsight />
         </> : view === "Portfolio" ? <TradeMindPortfolio /> : view === "Insights" ? <TradeMindInsights /> : view === "Watchlist" ? <TradeMindWatchlist /> : <TradeMindProfile />}
-      </TradeMindDashboardScroll>
-      <TradeMindDashboardNavigation inert={menuOpen} />
+      </TradeMindDemoScroll>
+      <TradeMindDemoNavigation inert={menuOpen} />
       <div ref={screenTransition.overlay} className={styles.positionTransitionOverlay} aria-hidden="true" inert />
       <div className={styles.menuOverlay} data-open={menuOpen} inert={!menuOpen} aria-hidden={!menuOpen}>
         <div className={styles.menuContent} aria-label="Menu">

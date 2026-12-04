@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import type { MouseEventHandler, RefObject } from "react";
 import { useReducedMotionPreference } from "@/components/ui/useReducedMotionPreference";
-import TradeMindDashboard from "./TradeMindDashboard";
+import TradeMindDemoApp from "./TradeMindDemoApp";
 import styles from "./TradeMindPhone.module.css";
 
 function TradeMindSplash({ preview }: { preview: boolean }) {
@@ -11,7 +11,7 @@ function TradeMindSplash({ preview }: { preview: boolean }) {
       <div className={styles.brand}>
         <Image
           className={styles.mark}
-          src="/images/trademind/trademind-demo-mark.svg"
+          src="/images/trademind/demo/trademind-demo-mark.svg"
           alt=""
           width={80}
           height={82}
@@ -37,7 +37,7 @@ export function TradeMindDemoScreen({ started, dashboardReady }: DemoScreenProps
       </div>
       {started && (
         <div className={styles.dashboardLayer} inert={!dashboardReady}>
-          <TradeMindDashboard dashboardReady={dashboardReady} />
+          <TradeMindDemoApp dashboardReady={dashboardReady} />
         </div>
       )}
     </div>

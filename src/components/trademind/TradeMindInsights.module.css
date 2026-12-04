@@ -1,0 +1,30 @@
+.profile { display: flex; align-items: center; gap: calc(20 * var(--unit)); margin-top: calc(20 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.25; }
+.profile strong { color: var(--app-brand); }
+.ring { position: relative; display: grid; flex: none; place-items: center; width: calc(64 * var(--unit)); aspect-ratio: 1; }
+.ring img:first-child { position: absolute; width: 166.6667%; max-width: none; height: auto; }
+.ring img:last-child { width: 72%; height: auto; }
+.flower { width: calc(64 * var(--unit)); justify-self: center; }
+.flower img:first-child { width: 166.6667%; }
+.flower img:last-child { width: 62.5%; }
+.tags { display: flex; justify-content: space-between; gap: calc(5 * var(--unit)); margin-top: calc(20 * var(--unit)); list-style: none; }
+.tags li { display: flex; align-items: center; gap: calc(5 * var(--unit)); height: calc(24 * var(--unit)); padding: calc(3 * var(--unit)) calc(13 * var(--unit)) calc(3 * var(--unit)) calc(8 * var(--unit)); border-radius: 13px; background: #1e232b; font-size: max(8px, calc(12 * var(--unit))); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.tags img { width: calc(18 * var(--unit)); height: auto; }
+.patterns { display: grid; gap: calc(25 * var(--unit)); margin-top: calc(24 * var(--unit)); list-style: none; }
+.patterns li { display: flex; align-items: center; gap: calc(17 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.25; }
+.patterns strong { color: #358453; }
+.patterns strong.warning { color: var(--app-warning); }
+.patternIcon { display: grid; flex: none; place-items: center; width: calc(50 * var(--unit)); aspect-ratio: 1; border-radius: 50%; background: #1e232b; }
+.patternIcon img { width: 72%; height: auto; }
+.chart {
+  --chart-plot-height: max(100px, calc(155 * var(--unit)));
+  padding-top: calc(12 * var(--unit));
+}
+.note { display: flex; align-items: center; gap: calc(10 * var(--unit)); margin-top: calc(24 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.2; }
+.note span { display: grid; flex: none; place-items: center; width: calc(35 * var(--unit)); aspect-ratio: 1; border-radius: 4px; background: #1e232b; }
+.note img { width: 77%; height: auto; }
+
+.viewHeading:focus-visible {
+  outline: 2px solid var(--app-accent-text);
+  outline-offset: 3px;
+}
+.chart figure > div:first-child > p:first-child strong { color: var(--color-background); }

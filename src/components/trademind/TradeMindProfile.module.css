@@ -1,0 +1,32 @@
+.card { display: grid; gap: calc(12 * var(--unit)); padding: calc(20 * var(--unit)) calc(16 * var(--unit)); }
+.identity { display: flex; align-items: center; gap: calc(14 * var(--unit)); }
+.identity img { flex: none; width: calc(64 * var(--unit)); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.identity p { display: grid; gap: calc(4 * var(--unit)); font-size: max(12px, calc(18 * var(--unit))); }
+.identity p span { color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); }
+.title { color: var(--app-brand-light); font-size: max(11px, calc(16 * var(--unit))); font-weight: var(--font-weight-semibold); }
+.copy, .message { color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.4; }
+.message { color: var(--color-background); }
+.traits { display: grid; gap: calc(12 * var(--unit)); list-style: none; }
+.traits li { display: flex; align-items: center; gap: calc(10 * var(--unit)); color: var(--app-secondary); font-size: max(10px, calc(14 * var(--unit))); line-height: 1.5; }
+.trait { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: calc(4 * var(--unit)); width: calc(82 * var(--unit)); height: calc(72 * var(--unit)); border-radius: 13px; background: #1e232b; color: var(--color-background); font-size: max(9px, calc(14 * var(--unit))); }
+.trait strong { font-weight: var(--font-weight-medium); }
+.trait img { width: calc(27 * var(--unit)); height: calc(27 * var(--unit)); object-fit: contain; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--unit)); }
+.heading button { display: inline-flex; align-items: center; gap: calc(5 * var(--unit)); padding: 0; border: 0; background: transparent; color: var(--app-brand-light); font: inherit; font-size: max(9px, calc(14 * var(--unit))); white-space: nowrap; cursor: pointer; }
+.heading button:focus-visible { outline: 2px solid var(--color-accent-soft); outline-offset: 3px; }
+.heading svg { width: calc(16 * var(--unit)); height: calc(16 * var(--unit)); }
+.summary { display: flex; align-items: center; gap: calc(10 * var(--unit)); min-width: 0; }
+.gauge { position: relative; flex: none; width: calc(140 * var(--unit)); height: calc(119 * var(--unit)); }
+.gauge img { position: absolute; width: 112%; max-width: none; height: auto; left: -6%; top: -13%; rotate: -8.34deg; }
+.gauge .gaugeBase { opacity: .2; filter: grayscale(1); }
+.gauge .gaugeProgress { mask-image: conic-gradient(from 230deg, black 0deg calc(290deg * var(--gauge-progress)), transparent calc(290deg * var(--gauge-progress))); }
+.gauge[style*="--gauge-progress: 1"] .gaugeProgress { mask-image: none; }
+.gauge > strong { position: absolute; top: 39%; left: 50%; translate: -50% 0; font-size: max(20px, calc(35 * var(--unit))); line-height: 1; }
+.summaryText { display: grid; gap: calc(6 * var(--unit)); min-width: 0; font-size: max(10px, calc(14 * var(--unit))); }
+.good { color: var(--app-brand-light); font-size: max(12px, calc(18 * var(--unit))); }
+.weekly { gap: calc(10 * var(--unit)); padding: calc(7 * var(--unit)) calc(8 * var(--unit)); font-size: max(9px, calc(14 * var(--unit))); }
+.weekly[data-complete="false"] { opacity: 0; }
+.weekly { transition: opacity 450ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .weekly { transition: none; }
+}

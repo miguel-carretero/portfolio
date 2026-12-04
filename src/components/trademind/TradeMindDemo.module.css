@@ -1,0 +1,330 @@
+.section {
+  --inline-phone-top: 1.5%;
+  --inline-phone-inset: 20%;
+  --inline-phone-width: 60%;
+  --corner-control-gap: 2px;
+  --corner-control-rise: 29px;
+  padding: 72px 20px 80px;
+  background: var(--color-background);
+}
+
+.inner {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--color-accent-strong);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-body);
+}
+
+.title {
+  margin-top: 2px;
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-title);
+}
+
+.visual {
+  position: relative;
+  width: min(100%, 320px);
+  margin: 32px auto 0;
+}
+
+.visual:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.returnBar {
+  position: relative;
+  z-index: 3;
+  height: calc(env(safe-area-inset-top) + 46px);
+}
+
+.returnButton {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-accent-soft);
+  cursor: pointer;
+}
+
+.returnIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #536a5d;
+  border-radius: 50%;
+  background: #1a2222;
+  color: #dce7df;
+  box-shadow: 0 6px 18px #0008;
+}
+
+.returnButton:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 4px;
+}
+
+.dialog,
+.expandedDialog {
+  --dashboard-overscroll: contain;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #101317;
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+.expandedDialog {
+  background: transparent;
+}
+
+.expandedDialog[open] {
+  display: grid;
+  place-items: center;
+  padding: 64px 16px 24px;
+}
+
+.expandedDialog::backdrop {
+  background: rgb(16 19 23 / 42%);
+  backdrop-filter: blur(3px);
+  animation: demoBackdropIn 510ms ease-out both;
+}
+
+.expandedDialog[data-closing]::backdrop {
+  animation-name: demoBackdropOut;
+}
+
+.expandedDialog[data-transition] {
+  outline: none;
+}
+
+.expandedDialog[data-transition] [data-dashboard-scroll] {
+  overflow-anchor: none;
+}
+
+.handoffLayer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.expandedFrame {
+  position: relative;
+  width: min(100%, 440px, max(340px, calc((100dvh - 88px) * 0.57)));
+  height: min(840px, calc(100dvh - 88px));
+}
+
+.expandedShell {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+}
+
+.expandedReturn {
+  inset-block-start: calc(-1 * var(--corner-control-rise));
+  inset-inline-start: calc(100% + var(--corner-control-gap));
+}
+
+.inlineExpand,
+.mobileExpand {
+  inset-block-start: calc(var(--inline-phone-top) - var(--corner-control-rise));
+  inset-inline-start: calc(var(--inline-phone-inset) + var(--inline-phone-width) + var(--corner-control-gap));
+}
+
+.section:has(.expandedDialog[open], .dialog[open]) .visual {
+  /* Hide the whole phone while keeping its geometry for the transition. */
+  opacity: 0;
+  visibility: hidden;
+}
+
+:global(html):has(.dialog[open], .expandedDialog[open]),
+:global(body):has(.dialog[open], .expandedDialog[open]) {
+  overflow: hidden;
+}
+
+.cornerControl {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-accent-soft);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-accent-strong);
+  cursor: pointer;
+}
+
+.cornerControl:hover {
+  border-color: var(--color-accent);
+}
+
+.cornerControl:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.inlineExpand {
+  display: none;
+}
+
+.cornerTooltip {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  visibility: hidden;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--color-text-primary);
+  color: var(--color-background);
+  font-family: inherit;
+  font-size: var(--font-size-control);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cornerControl:hover .cornerTooltip,
+.cornerControl:focus-visible .cornerTooltip {
+  visibility: visible;
+}
+
+@keyframes demoBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes demoBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expandedDialog::backdrop,
+  .expandedDialog[data-closing]::backdrop {
+    animation: none;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: 20px;
+  margin-top: 22px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-body-relaxed);
+}
+
+.copy strong {
+  color: var(--color-accent-strong);
+  font-weight: var(--font-weight-bold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.launch {
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    display 200ms allow-discrete;
+}
+
+.launch[data-started="true"] {
+  display: none;
+  opacity: 0;
+  transform: translateX(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch {
+    transition: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .mobileExpand {
+    display: none;
+  }
+
+  .inlineExpand {
+    display: grid;
+  }
+
+  .section {
+    padding: 80px 32px 88px;
+  }
+
+  .visual {
+    width: min(100%, 430px);
+    margin-top: 36px;
+  }
+
+  .copy {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .section {
+    padding: 58px 24px;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 581px) minmax(0, 544px);
+    grid-template-areas: "intro visual" "details visual";
+    justify-content: space-between;
+    column-gap: clamp(48px, 4.5vw, 64px);
+  }
+
+  .intro {
+    grid-area: intro;
+    align-self: end;
+  }
+
+  .visual {
+    grid-area: visual;
+    align-self: center;
+    width: min(100%, 490px);
+    margin: 0;
+  }
+
+  .details {
+    grid-area: details;
+    align-self: start;
+  }
+}

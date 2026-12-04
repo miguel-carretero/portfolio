@@ -1,0 +1,192 @@
+.bell,
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bell {
+  justify-self: end;
+  margin-inline-end: calc((21 * var(--unit) - 44px) / 2);
+}
+
+.bell[hidden] { display: none; }
+
+.bell:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: -2px;
+}
+
+.bellIcon {
+  position: relative;
+  width: calc(21 * var(--unit));
+}
+
+.ringer,
+.badge,
+.close img,
+.messageIcon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ringer { transform-origin: 50% 12%; }
+.badge {
+  position: absolute;
+  inset: 4% 8% auto auto;
+  width: 30%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bell:hover .ringer { animation: ring 480ms ease-in-out; }
+}
+
+@keyframes ring {
+  19% { rotate: 19deg; }
+  39% { rotate: -16deg; }
+  59% { rotate: 10deg; }
+  79% { rotate: -5deg; }
+  91% { rotate: 2deg; }
+}
+
+.panel {
+  --panel-top: calc(48 * var(--unit));
+  --pointer-height: calc(12 * var(--unit));
+  --pointer-center: calc(100% - 22.5 * var(--unit));
+  --pointer-half: calc(10 * var(--unit));
+  --panel-radius: calc(20 * var(--unit));
+  position: absolute;
+  z-index: 3;
+  inset: var(--panel-top) calc(7 * var(--unit)) auto;
+  display: grid;
+  max-height: calc(100% - var(--panel-top) - 8px);
+  padding-top: var(--pointer-height);
+  opacity: 0;
+  scale: 0.055;
+  transform-origin: var(--pointer-center) calc(-18 * var(--unit));
+  visibility: hidden;
+  transition: scale 185ms cubic-bezier(.4, 0, .4, 1), opacity 185ms ease-in, visibility 0s linear 185ms;
+}
+
+/* Clip one glass layer so the blur and tint are continuous at the tip. */
+.panel::before {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--app-surface) 89%, transparent);
+  backdrop-filter: blur(8px);
+  clip-path: polygon(0 var(--pointer-height), calc(var(--pointer-center) - var(--pointer-half)) var(--pointer-height), var(--pointer-center) 0, calc(var(--pointer-center) + var(--pointer-half)) var(--pointer-height), 100% var(--pointer-height), 100% 100%, 0 100%);
+  clip-path: shape(
+    from var(--panel-radius) var(--pointer-height),
+    line to calc(var(--pointer-center) - var(--pointer-half)) var(--pointer-height),
+    line to var(--pointer-center) 0,
+    line to calc(var(--pointer-center) + var(--pointer-half)) var(--pointer-height),
+    line to calc(100% - var(--panel-radius)) var(--pointer-height),
+    curve to 100% calc(var(--pointer-height) + var(--panel-radius)) with 100% var(--pointer-height),
+    line to 100% calc(100% - var(--panel-radius)),
+    curve to calc(100% - var(--panel-radius)) 100% with 100% 100%,
+    line to var(--panel-radius) 100%,
+    curve to 0 calc(100% - var(--panel-radius)) with 0 100%,
+    line to 0 calc(var(--pointer-height) + var(--panel-radius)),
+    curve to var(--panel-radius) var(--pointer-height) with 0 var(--pointer-height),
+    close
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.panel[data-open="true"] {
+  opacity: 1;
+  scale: 1;
+  visibility: inherit;
+  transition: scale 320ms cubic-bezier(.22, .74, .24, 1), opacity 45ms ease-out;
+}
+
+.panelContent {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: calc(10 * var(--unit)) calc(17 * var(--unit)) calc(28 * var(--unit));
+  border-radius: var(--panel-radius);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: max(15px, calc(20 * var(--unit)));
+  line-height: var(--line-height-title);
+}
+
+.close { margin-inline-end: -8px; }
+.close img { width: calc(24 * var(--unit)); }
+
+.messages {
+  display: grid;
+  gap: calc(30 * var(--unit));
+  margin-top: calc(20 * var(--unit));
+  list-style: none;
+}
+
+.messageContent {
+  display: grid;
+  grid-template-columns: calc(36 * var(--unit)) minmax(0, 1fr);
+  gap: calc(12 * var(--unit));
+  align-items: start;
+  line-height: 1.3;
+}
+
+.message, .message * { cursor: default; }
+
+.messageIcon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: calc(9 * var(--unit));
+  background: var(--app-surface-secondary);
+}
+
+.messageIcon img { width: calc(26 * var(--unit)); }
+.message h4 {
+  font-size: max(11px, calc(15 * var(--unit)));
+  font-weight: var(--font-weight-semibold);
+}
+
+.message p {
+  margin-top: calc(4 * var(--unit));
+  color: var(--app-secondary);
+  font-size: max(10px, calc(14 * var(--unit)));
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .messageContent { transition: transform 150ms cubic-bezier(.22, .74, .24, 1); }
+  .panel[data-open="true"] .message:hover .messageContent { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel[data-open="true"] .message {
+    animation: message-pop 285ms cubic-bezier(.23, .82, .39, 1.58) both;
+    animation-delay: 320ms;
+  }
+
+  .panel[data-open="true"] .message:nth-child(2) { animation-delay: 470ms; }
+  .panel[data-open="true"] .message:nth-child(3) { animation-delay: 620ms; }
+}
+
+@keyframes message-pop {
+  from { opacity: 0; transform: translate(calc(-11.84 * var(--unit)), calc(9 * var(--unit))) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-open="true"] { transition: none; }
+}

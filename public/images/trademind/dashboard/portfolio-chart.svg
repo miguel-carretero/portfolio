@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="337" height="114" viewBox="0 0 337 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="line &#38; Area">
+<path id="Area-1" opacity="0.2" d="M0 108.053C27.9881 108.053 28.1785 111.621 56.1667 111.621C84.1548 111.621 84.3452 67.6105 112.333 67.6105C140.321 67.6105 140.512 47.0445 168.5 47.0445C196.488 47.0445 196.679 71.6904 224.667 71.6904C252.655 71.6904 252.845 24.956 280.833 24.956C308.821 24.956 309.012 1 337 1V114H0V108.053Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_16)"/>
+<path id="Line-1" d="M0 108.053C27.9881 108.053 28.1785 111.621 56.1667 111.621C84.1548 111.621 84.3452 67.6105 112.333 67.6105C140.321 67.6105 140.512 47.0445 168.5 47.0445C196.488 47.0445 196.679 71.6904 224.667 71.6904C252.655 71.6904 252.845 24.956 280.833 24.956C308.821 24.956 309.012 1 337 1" stroke-width="2" stroke-linejoin="round" stroke="#358453"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_16" x1="-168.5" y1="1" x2="-168.5" y2="114" gradientUnits="userSpaceOnUse">
+<stop stop-color="#358453"/>
+<stop offset="1" stop-color="#358453" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionPreference } from "@/components/ui/useReducedMotionPreference";
 import styles from "./TradeMindHero.module.css";
 
 export default function TradeMindHero() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotionPreference();
   const ease = [0.22, 1, 0.36, 1] as const;
   const editorialInitial = shouldReduceMotion ? false : { opacity: 0, y: 16 };
   const visualInitial = shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.99 };
@@ -16,6 +17,7 @@ export default function TradeMindHero() {
       <div className={styles.inner}>
         <motion.div
           className={styles.content}
+          data-reveal-motion=""
           initial={editorialInitial}
           animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.56, ease }}
@@ -55,6 +57,7 @@ export default function TradeMindHero() {
           />
           <motion.div
             className={`${styles.card} ${styles.scoreCard}`}
+            data-reveal-motion=""
             initial={visualInitial}
             animate={visualFinal}
             transition={{ duration: 0.64, delay: 0.14, ease }}
@@ -70,6 +73,7 @@ export default function TradeMindHero() {
           </motion.div>
           <motion.div
             className={`${styles.card} ${styles.profileCard}`}
+            data-reveal-motion=""
             initial={visualInitial}
             animate={visualFinal}
             transition={{ duration: 0.64, delay: 0.26, ease }}
@@ -86,6 +90,7 @@ export default function TradeMindHero() {
           </motion.div>
           <motion.div
             className={`${styles.card} ${styles.diversificationCard}`}
+            data-reveal-motion=""
             initial={visualInitial}
             animate={visualFinal}
             transition={{ duration: 0.58, delay: 0.38, ease }}

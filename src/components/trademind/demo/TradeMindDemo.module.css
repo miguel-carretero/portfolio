@@ -41,7 +41,7 @@
 .returnBar {
   position: relative;
   z-index: 3;
-  height: calc(env(safe-area-inset-top) + 46px);
+  height: calc(env(safe-area-inset-top) + 22px);
 }
 
 .returnButton {

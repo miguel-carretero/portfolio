@@ -63,6 +63,15 @@ export default function TheLabPage() {
               <p className={styles.role}>Cadrage produit · UX/UI · Design System</p>
               <p>Concept personnel · Données fictives</p>
             </div>
+            <div className={styles.figmaAction}>
+              <SecondaryButton
+                href="https://www.figma.com/design/Jd88cKqQmrkeQnvvJsQ6CT/SaaS-Pilotage-Hotel?m=auto&t=2cojQQg8Wvzj2Dx9-1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Voir les maquettes Figma
+              </SecondaryButton>
+            </div>
           </div>
           <div className={styles.visual}>
             <InnSightVideo />

@@ -67,23 +67,24 @@ export default function Header() {
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${isMenuOpen ? styles.menuOpen : ""}`}>
       <Link className={styles.logo} href="/" aria-label="Accueil Miguel Carretero">
         <span className={styles.logoVisual}>
-          <Image
-            className={styles.fullLogo}
-            src="/images/portfolio/mac-logo.svg"
-            alt="Miguel Carretero"
-            width={128}
-            height={72}
-            priority
-          />
-          <Image
-            className={styles.monogramLogo}
-            src="/images/portfolio/MAC 2.svg"
-            alt=""
-            width={118}
-            height={38}
-            aria-hidden="true"
-            unoptimized
-          />
+          <span className={styles.fullLogo}>
+            <Image
+              src="/images/portfolio/mac-logo.svg"
+              alt="Miguel Carretero"
+              width={128}
+              height={72}
+              priority
+            />
+          </span>
+          <span className={styles.monogramLogo} aria-hidden="true">
+            <Image
+              src="/images/portfolio/MAC 2.svg"
+              alt=""
+              width={118}
+              height={38}
+              unoptimized
+            />
+          </span>
         </span>
       </Link>
 

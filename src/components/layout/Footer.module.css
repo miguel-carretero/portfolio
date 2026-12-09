@@ -4,6 +4,35 @@
   color: var(--color-background);
 }
 
+:global(body[data-christmas]) .footer {
+  position: relative;
+}
+
+:global(body[data-christmas]) .footer::before {
+  position: absolute;
+  inset: -14px 0 auto;
+  height: 42px;
+  background: url("/images/portfolio/christmas/neige-footer.svg") center top / 1440px 42px repeat-x;
+  pointer-events: none;
+  content: "";
+}
+
+:global(body[data-christmas]) .content {
+  position: relative;
+}
+
+:global(body[data-christmas]) .content::before {
+  position: absolute;
+  right: calc(60px + 87px);
+  bottom: calc(100% + -6px);
+  width: 104px;
+  aspect-ratio: 104 / 118;
+  transform: translateX(50%);
+  background: url("/images/portfolio/christmas/sapin-01-sauge.svg") center / contain no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
 .content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 2fr) minmax(0, 1fr);
@@ -105,6 +134,15 @@
 }
 
 @media (max-width: 759px) {
+  :global(body[data-christmas]) .footer::before {
+    background-size: 960px 42px;
+  }
+
+  :global(body[data-christmas]) .content::before {
+    right: 50%;
+    width: 54px;
+  }
+
   .content {
     display: flex;
     flex-direction: column;

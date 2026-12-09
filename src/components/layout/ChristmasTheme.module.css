@@ -1,0 +1,125 @@
+.snow {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flakes,
+.shower {
+  position: absolute;
+  inset: 0;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1;
+  border: 1px solid rgb(105 139 157 / 24%);
+  border-radius: 50%;
+  background: #e9f0ed;
+  opacity: var(--opacity);
+  animation: fall var(--time) linear var(--delay) infinite;
+}
+
+.shower {
+  opacity: 0;
+  animation: shower ease both;
+}
+
+.impact {
+  position: absolute;
+  top: 26%;
+  left: min(81%, calc(100% - 32px));
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  --offset: 0s;
+}
+
+.largeImpact {
+  top: 19%;
+  left: 19%;
+  width: 37px;
+  height: 37px;
+  --offset: 8s;
+}
+
+.part {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 16s;
+  animation-timing-function: linear;
+  animation-delay: var(--offset);
+  animation-iteration-count: infinite;
+}
+
+.incoming { animation-name: incoming; }
+.splash { animation-name: splash; }
+.runoff { animation-name: runoff; }
+.trail {
+  animation-name: trail;
+  transform-origin: center top;
+}
+
+.snow[data-paused] :is(.flake, .shower, .part) {
+  animation-play-state: paused;
+}
+
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(var(--sway), 25dvh, 0); }
+  50% { transform: translate3d(0, 50dvh, 0); }
+  75% { transform: translate3d(calc(-1 * var(--sway)), 75dvh, 0); }
+  100% { transform: translate3d(0, calc(100dvh + 24px), 0); }
+}
+
+@keyframes shower {
+  0%, 100% { opacity: 0; }
+  18%, 82% { opacity: 1; }
+}
+
+@keyframes incoming {
+  0%, 3% { opacity: 0; transform: translate(-20px, -60px) scale(.6); }
+  5% { opacity: .85; }
+  8.8% { opacity: .92; transform: translate(0, 0) scale(1.05); }
+  9.2%, 100% { opacity: 0; }
+}
+
+@keyframes splash {
+  0%, 8% { opacity: 0; transform: scale(.35); }
+  9.7% { opacity: 1; transform: scale(1.05); }
+  12% { opacity: .76; transform: scale(1.18, .86); }
+  17%, 100% { opacity: 0; transform: scale(1.26, .72); }
+}
+
+@keyframes runoff {
+  0%, 11% { opacity: 0; transform: translateY(0); }
+  15% { opacity: .85; transform: translateY(6px); }
+  25% { opacity: .55; transform: translateY(43px); }
+  32%, 100% { opacity: 0; transform: translateY(62px); }
+}
+
+@keyframes trail {
+  0%, 12% { opacity: 0; transform: scaleY(0); }
+  17% { opacity: .8; transform: scaleY(.26); }
+  25% { opacity: .55; transform: scaleY(.75); }
+  34%, 100% { opacity: 0; transform: scaleY(1); }
+}
+
+@media (max-width: 759px) {
+  .flakes > .flake:nth-child(n + 20),
+  .shower > .flake:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

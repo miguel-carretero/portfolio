@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import ChristmasTheme from "@/components/layout/ChristmasTheme";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import BackToTop from "@/components/ui/BackToTop";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <BackToTop />
+        <ChristmasTheme />
       </body>
     </html>
   );

@@ -37,7 +37,7 @@
 
 .presentation {
   display: grid;
-  grid-template-areas: "heading" "visual" "description" "details";
+  grid-template-areas: "heading" "visual" "description" "details" "figmaAction";
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
@@ -95,6 +95,11 @@
 .role {
   color: var(--color-accent);
   font-weight: var(--font-weight-semibold);
+}
+
+.figmaAction {
+  grid-area: figmaAction;
+  align-self: flex-start;
 }
 
 .conception {

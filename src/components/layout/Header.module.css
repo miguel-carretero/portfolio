@@ -58,12 +58,47 @@
   transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.fullLogo {
+  position: relative;
+}
+
+.logoVisual img {
+  display: block;
+}
+
 .monogramLogo {
   position: absolute;
   top: 50%;
   left: 0;
   opacity: 0;
   transform: translateY(-50%);
+}
+
+:global(body[data-christmas]) .fullLogo {
+  top: 21px;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(body[data-christmas]) .fullLogo::after,
+:global(body[data-christmas]) .monogramLogo::after {
+  position: absolute;
+  top: -34px;
+  width: 153px;
+  height: 48px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+:global(body[data-christmas]) .fullLogo::after {
+  left: -5px;
+  background-image: url("/images/portfolio/christmas/mac-noel-logo-complet.svg");
+}
+
+:global(body[data-christmas]) .monogramLogo::after {
+  left: -6px;
+  background-image: url("/images/portfolio/christmas/mac-noel-monogramme.svg");
 }
 
 @media (min-width: 760px) {
@@ -75,6 +110,10 @@
     bottom: 10px;
   }
 
+  /* Keep the outgoing full logo clear of the viewport during the crossfade. */
+  :global(body[data-christmas]) .scrolled .fullLogo {
+    top: 33.5px;
+  }
 }
 
 .navigation {
@@ -183,6 +222,16 @@
   outline-offset: 4px;
 }
 
+:global(body[data-christmas]) .logo:focus-visible {
+  outline: none;
+}
+
+:global(body[data-christmas]) .header:not(.scrolled) .logo:focus-visible .fullLogo,
+:global(body[data-christmas]) .scrolled .logo:focus-visible .monogramLogo {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 @media (max-width: 759px) {
   .header {
     grid-template-columns: 1fr auto;
@@ -256,6 +305,27 @@
     position: fixed;
     top: calc(30px + env(safe-area-inset-top));
     right: 40px;
+  }
+
+  :global(body[data-christmas]) .scrolled .fullLogo {
+    top: 26px;
+  }
+
+  :global(body[data-christmas]) .menuOpen:not(.scrolled) .logo {
+    top: calc(36px + env(safe-area-inset-top));
+  }
+
+  :global(body[data-christmas]) .menuOpen .fullLogo {
+    top: 0;
+    transition-property: opacity;
+  }
+
+  :global(body[data-christmas]) .menuOpen.scrolled .fullLogo {
+    top: 21px;
+  }
+
+  :global(body[data-christmas]) .menuOpen:not(.scrolled) .navigation {
+    padding-top: calc(124px + env(safe-area-inset-top));
   }
 
   .cvLink {
@@ -407,6 +477,8 @@
   .header,
   .header::before,
   .fullLogo,
+  :global(body[data-christmas]) .fullLogo,
+  :global(body[data-christmas]) .menuOpen .fullLogo,
   .monogramLogo,
   .cvLink,
   .navigationLink,

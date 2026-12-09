@@ -5,6 +5,8 @@ import { motion } from "motion/react";
 import { useReducedMotionPreference } from "@/components/ui/useReducedMotionPreference";
 import styles from "./TradeMindHero.module.css";
 
+const behavioralScoreImage = "/images/trademind/behavioral-score.png";
+
 export default function TradeMindHero() {
   const shouldReduceMotion = useReducedMotionPreference();
   const ease = [0.22, 1, 0.36, 1] as const;
@@ -14,6 +16,7 @@ export default function TradeMindHero() {
 
   return (
     <section className={styles.hero} aria-labelledby="trademind-hero-title">
+      <link rel="preload" as="image" href={behavioralScoreImage} media="(width > 1000px)" />
       <div className={styles.inner}>
         <motion.div
           className={styles.content}
@@ -63,11 +66,10 @@ export default function TradeMindHero() {
             transition={{ duration: 0.64, delay: 0.14, ease }}
           >
             <Image
-              src="/images/trademind/Behavioral score.png"
+              src={behavioralScoreImage}
               alt="Aperçu du score comportemental TradeMind"
               width={1042}
               height={745}
-              preload
               unoptimized
             />
           </motion.div>
